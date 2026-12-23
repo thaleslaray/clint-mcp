@@ -1,100 +1,142 @@
-# clint-mcp
+<div align="center">
 
-MCP server for the [Clint CRM API](https://clint-api.readme.io/reference/) (Brazilian, `https://api.clint.digital`).
+# Clint MCP
 
-**46 endpoints across 14 categories** — Contacts, Deals, Tags, Organizations, Groups, Lost Status, Origins, Users, Account, Channel Accounts, Message Templates, Chats, Messages (WhatsApp Official), Dashboards.
+**Conecta o Claude ao seu Clint CRM, para consultar contatos, negócios e conversas e enviar mensagens pelo WhatsApp oficial pedindo em português.**
 
-Built with [FastMCP](https://github.com/jlowin/fastmcp) + Code Mode (3 meta-tools: `search` / `get_schema` / `execute`).
+[![versão 0.4.0](https://img.shields.io/badge/vers%C3%A3o-0.4.0-blue)](CHANGELOG.md)
+[![Python ≥3.11](https://img.shields.io/badge/Python-%E2%89%A53.11-3776AB)](https://www.python.org)
+[![protocolo MCP](https://img.shields.io/badge/protocolo-MCP-d97757)](https://modelcontextprotocol.io)
+[![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
-## Quality
+<img src="docs/fluxo.svg" alt="O Claude pede, o clint-mcp chama a API da Clint e devolve a resposta" width="760">
 
-Validated with **414-prompt eval** (3 personas × 46 tools × 3 variations, programmatic judge):
+</div>
 
-| Metric | Value |
-|---|---|
-| Tool selection accuracy | **100%** (414/414) |
-| Parameter shape accuracy | **97.3%** (403/414) |
-| Both correct | **97.3%** |
-| Threshold (skill standard ≥ 0.95) | ✅ PASS |
+<details>
+<summary>Sumário</summary>
 
-Personas covered: iniciante coloquial (Carla, mentoria solo), intermediário operacional (Felipe, SDR/Closer), avançado corporativo (Renata, Head Comercial). See `tests/personas.json` for full ICP-grounded profiles.
+- [Por que usar](#por-que-usar)
+- [Aviso de risco](#aviso-de-risco)
+- [Instalação](#instalação)
+- [Uso](#uso)
+- [Configuração](#configuração)
+- [Ferramentas](#ferramentas)
+- [Como é testado](#como-é-testado)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Limites conhecidos](#limites-conhecidos)
+- [Contribuindo](#contribuindo)
+- [Licença](#licença)
 
-## Setup
+</details>
+
+## Por que usar
+
+Você pergunta ao Claude e ele busca no CRM, sem abrir telas nem montar filtros.
+
+- 46 ferramentas, uma para cada endereço da [API da Clint](https://clint-api.readme.io/reference/), geradas a partir da especificação.
+- 6 painéis visuais (funil, negócios abertos, desempenho, ficha do contato, conversas) em clientes que mostram Prefab UI, como o Claude Desktop.
+- Dicas em cada campo para o modelo não errar nomes (`message` e não `text`, `url` e não `audio_url`).
+
+## Aviso de risco
+
+> [!WARNING]
+> O servidor **envia mensagens de WhatsApp, altera e apaga** contatos, negócios e etiquetas no seu CRM de verdade, com o seu token. Não há modo de teste nem desfazer. Confira o que o Claude vai fazer antes de autorizar a ferramenta. Os dados dos seus clientes passam pela conversa com o Claude.
+
+## Instalação
+
+> [!NOTE]
+> Precisa de Python 3.11 ou mais novo, do [uv](https://docs.astral.sh/uv/) e de um token da API da Clint.
 
 ```bash
-uv venv && uv pip install -e .
-export CLINT_API_TOKEN=<your-token>
-clint-mcp
+git clone https://github.com/thaleslaray/clint-mcp.git
+cd clint-mcp && uv sync
 ```
 
-## Register in Claude Code
-
-Edit `~/.claude.json`:
+No Claude Code, adicione a `~/.claude.json`, depois saia e abra de novo:
 
 ```json
 {
   "mcpServers": {
     "clint": {
       "type": "stdio",
-      "command": "/absolute/path/to/clint-mcp/.venv/bin/clint-mcp",
-      "args": [],
-      "env": {
-        "CLINT_API_TOKEN": "<your-token>"
-      }
+      "command": "/caminho/absoluto/clint-mcp/.venv/bin/clint-mcp",
+      "env": { "CLINT_API_TOKEN": "<seu-token>" }
     }
   }
 }
 ```
 
-Then `/exit` and reopen Claude Code.
+## Uso
 
-## Configuration
-
-| Env var | Default | Purpose |
-|---|---|---|
-| `CLINT_API_TOKEN` | (required) | API token sent as `api-token` header |
-| `CLINT_MAX_RPS` | `5` | Client-side rate limit (requests/second) |
-
-## Coverage
-
-| Category | Tools | Notes |
-|---|---|---|
-| Contacts | 8 | list / get / create / update / delete + attachments + tags add/remove |
-| Deals | 5 | list / get / create / update / delete |
-| Tags | 4 | list / get / create / delete |
-| Organizations | 2 | get / update |
-| Groups | 2 | list / get |
-| Lost Status | 2 | list / get |
-| Origins | 2 | list / get |
-| Users | 2 | list / get |
-| Account | 1 | list custom fields |
-| Channel Accounts | 2 | list / get — WhatsApp Official |
-| Message Templates | 2 | list / get — HSM templates |
-| Chats | 3 | get + list by contact + list by channel |
-| Messages | 7 | list by chat + get + send (text/image/audio/document/template) |
-| Dashboards | 4 | list / get / data + single chart data |
-| **Total** | **46** | |
-
-## Regenerating tools
-
-```bash
-python -m clint_mcp.generator
+```text
+Quais negócios abertos eu tenho no Clint nos últimos 30 dias?
 ```
 
-Reads `specs/openapi.json` (consolidated from 46 ReadMe `.md` pages in `specs/endpoints/`) and rewrites `src/clint_mcp/tools/*.py`.
-
-## Re-running the eval
-
-```bash
-python scripts/judge.py
+```text
+Ache o contato com o telefone +55 11 90000-0000 e me mostre os negócios dele.
 ```
 
-Regenerating candidates requires re-dispatching subagents (manual). See `tests/` for current prompts/candidates/results.
+```text
+Liste os modelos de mensagem de WhatsApp aprovados.
+```
 
-## Design notes
+## Configuração
 
-- **Code Mode by default** — All 46 tools collapsed into 3 meta-tools (`search`/`get_schema`/`execute`) regardless of fleet size, scales better with token budget.
-- **Hints in `inputSchema.properties[].description`** (SEP-1382 compliant), not in tool-level docstring — agents read per-param descriptions reliably; truncated docstrings would drop them.
-- **Anti-vocab hints with ⚠️** for body fields where LLM intuition diverges from API truth (`message` vs `text`, `url` vs `audio_url`/`image_url`, `template_id` vs `template_name`). These single-handedly moved param accuracy from 73% → 97% in iteration 3 of the eval.
-- **Path `id` renamed semantically** — `/v1/contacts/{id}` exposes `contact_id` (not `id_`). LLMs guess entity-prefixed names; aligning saved ~110 failure modes.
-- **CamelCase paths → snake_case params** — `/v2/chats/contact/{contactId}` accepts `contact_id` in the Python signature; substitution back to `contactId` happens in URL build.
+| Variável | Padrão | Para quê |
+|---|---|---|
+| `CLINT_API_TOKEN` | obrigatória | token enviado no cabeçalho `api-token` |
+| `CLINT_MAX_RPS` | `5` | limite de pedidos por segundo |
+| `CLINT_MCP_CODE_MODE` | desligada | junta tudo em 3 ferramentas (veja Limites) |
+
+## Ferramentas
+
+| Categoria | Qtd | O que faz |
+|---|---|---|
+| Contatos | 8 | listar, ver, criar, alterar, apagar, anexos, etiquetas |
+| Negócios | 5 | listar, ver, criar, alterar, apagar |
+| Etiquetas | 4 | listar, ver, criar, apagar |
+| Organizações | 2 | ver, alterar |
+| Grupos, motivos de perda, origens, usuários | 8 | listar e ver |
+| Conta | 1 | campos personalizados |
+| Contas de canal e modelos de mensagem | 4 | listar e ver |
+| Conversas | 3 | ver e listar por contato ou canal |
+| Mensagens | 7 | listar, ver e enviar texto, imagem, áudio, documento, modelo |
+| Painéis da Clint | 4 | listar, ver, dados |
+
+## Como é testado
+
+Não há testes automáticos de unidade. O que existe:
+
+| Teste | O que prova |
+|---|---|
+| Avaliação de 414 pedidos ([relatório](scripts/eval-report.md), maio de 2026) | Com subagentes fazendo o papel de cliente: ferramenta certa em 100% e ferramenta e campos certos em 97,3%. Não foi refeita desde então |
+| `scripts/smoke_test.py` | Cinco leituras na API real (precisa de token) |
+| `scripts/smoke_write.py` | Um envio real, só para o número que você puser em `CLINT_SMOKE_PHONE` |
+| Release | A marca bate com a versão e o pacote é montado |
+
+## Estrutura do repositório
+
+```text
+src/clint_mcp/tools/   ferramentas geradas (não edite à mão)
+src/clint_mcp/apps/    painéis visuais
+specs/                 especificação da API e referências
+scripts/               avaliação e testes manuais
+```
+
+Para gerar as ferramentas de novo: `uv run python -m clint_mcp.generator`. Detalhes em [CLAUDE.md](CLAUDE.md).
+
+## Limites conhecidos
+
+- O modo `CLINT_MCP_CODE_MODE=1` está quebrado: a ferramenta `execute` falha com `'Monty' object has no attribute 'run_async'`. Deixe desligado.
+- Os painéis só aparecem em clientes com Prefab UI; no Claude Code vêm como texto.
+- Os painéis são só de leitura.
+- Instale com `uv sync`, que usa as versões travadas. Instalar sem o `uv.lock` pode trazer versões não testadas.
+
+## Contribuindo
+
+Veja [CONTRIBUTING.md](CONTRIBUTING.md). Mudanças estão em [CHANGELOG.md](CHANGELOG.md). Para avisar de uma falha de segurança, veja [SECURITY.md](SECURITY.md).
+
+## Licença
+
+[MIT](LICENSE), Thales Laray.

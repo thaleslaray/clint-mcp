@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.4.0 — 2026-05-17
+Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versões [SemVer](https://semver.org/lang/pt-BR/).
+
+## Não lançado
+- **Segurança:** atualiza as dependências travadas com falhas conhecidas; tira telefone e e-mail reais do código, e telefones das especificações. `smoke_write.py` agora exige `CLINT_SMOKE_PHONE`.
+- **Repositório:** README, segurança, contribuição, licença e release.
+
+## 0.4.0 (17/05/2026)
 
 Five new Prefab UI apps covering the operational core of a sales-via-WhatsApp workflow. All apps follow the `clint_<name>_app` naming convention and are auto-discovered.
 
@@ -18,9 +24,7 @@ Five new Prefab UI apps covering the operational core of a sales-via-WhatsApp wo
 - Auto-discovery via sufixo `_app` continua: criar `apps/<nome>.py` com função async terminando em `_app` é suficiente.
 - Apps renderizam visualmente apenas em clientes Prefab-capable (Claude Desktop, `fastmcp dev`). No Claude Code CLI ainda mostram JSON serializado.
 
----
-
-## 0.3.0 — 2026-05-14
+## 0.3.0 (14/05/2026)
 
 Dual-mode architecture (adopting hotmart-mcp v0.6+ pattern). Code Mode is now opt-in via env var instead of always-on, allowing Prefab UI apps to render in Claude Desktop while preserving context-window savings on Claude Code CLI.
 
@@ -48,9 +52,7 @@ To enable the new dual-mode in your Claude Code config (`~/.claude.json`), add:
 }
 ```
 
----
-
-## 0.2.0 — 2026-05-14
+## 0.2.0 (14/05/2026)
 
 Alignment with the established `<name>-mcp` project layout (matches hotmart-mcp conventions) + Prefab Apps.
 
@@ -72,9 +74,7 @@ Alignment with the established `<name>-mcp` project layout (matches hotmart-mcp 
 
 If you had `clint-mcp` v0.1.0 installed, upgrade is a no-op for tool callers — the 46 tool signatures and names are unchanged. Only internal imports moved (`clint_mcp.client.request` → `clint_mcp._shared.request`); the public CLI binary `clint-mcp` and `/clint:configure` flow are identical.
 
----
-
-## 0.1.0 — 2026-05-14
+## 0.1.0 (14/05/2026)
 
 Initial release.
 
