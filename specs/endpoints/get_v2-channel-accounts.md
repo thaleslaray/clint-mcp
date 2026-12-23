@@ -164,7 +164,7 @@ Retrieve a paginated list of WhatsApp Official channel accounts. Only returns ch
           "identifier": {
             "type": "string",
             "nullable": true,
-            "example": "5548999999999"
+            "example": "5511900000000"
           },
           "team_id": {
             "$ref": "#/components/schemas/ID",

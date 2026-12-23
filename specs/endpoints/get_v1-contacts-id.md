@@ -155,7 +155,7 @@ Retrieve a single contact by ID
       },
       "FullPhone": {
         "type": "string",
-        "example": "+5548999999999"
+        "example": "+5511900000000"
       },
       "ID": {
         "type": "string",

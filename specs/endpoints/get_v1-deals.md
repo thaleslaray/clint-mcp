@@ -341,7 +341,7 @@ Retrieve a paginated list of deals
               },
               "phone": {
                 "type": "string",
-                "example": "+5548999999999"
+                "example": "+5511900000000"
               }
             }
           },

@@ -2034,7 +2034,7 @@
     "persona": "C",
     "target_tool": "clint_chats_by_channel_account_list",
     "variation": 3,
-    "prompt": "me dá o pool de chats abertos no número 5511999990001 — vou cruzar com SDR allocation pra balancear workload"
+    "prompt": "me dá o pool de chats abertos no número 5511900000000 — vou cruzar com SDR allocation pra balancear workload"
   },
   {
     "prompt_id": "C_clint_chats_by_contact_list_v1",

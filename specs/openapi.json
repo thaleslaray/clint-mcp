@@ -3985,7 +3985,7 @@
       },
       "FullPhone": {
         "type": "string",
-        "example": "+5548999999999"
+        "example": "+5511900000000"
       },
       "Tag": {
         "type": "object",
@@ -4061,7 +4061,7 @@
               },
               "phone": {
                 "type": "string",
-                "example": "+5548999999999"
+                "example": "+5511900000000"
               }
             }
           },
@@ -4257,7 +4257,7 @@
           "identifier": {
             "type": "string",
             "nullable": true,
-            "example": "5548999999999"
+            "example": "5511900000000"
           },
           "team_id": {
             "$ref": "#/components/schemas/ID",
@@ -4764,7 +4764,7 @@
           },
           "phone": {
             "type": "string",
-            "example": "48999999999"
+            "example": "11900000000"
           },
           "email": {
             "type": "string",
@@ -4799,7 +4799,7 @@
           },
           "phone": {
             "type": "string",
-            "example": "48999999999"
+            "example": "11900000000"
           },
           "email": {
             "type": "string",
@@ -4855,7 +4855,7 @@
           },
           "phone": {
             "type": "string",
-            "example": "48999999999"
+            "example": "11900000000"
           },
           "email": {
             "type": "string",

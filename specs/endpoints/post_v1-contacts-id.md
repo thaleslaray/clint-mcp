@@ -112,7 +112,7 @@ Update a single contact
           },
           "phone": {
             "type": "string",
-            "example": "48999999999"
+            "example": "11900000000"
           },
           "email": {
             "type": "string",

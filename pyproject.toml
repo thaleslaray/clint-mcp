@@ -9,7 +9,7 @@ description = "MCP server for the Clint CRM API (Brazilian) — 46 endpoints, Fa
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "Thales Laray", email = "thales@laray.com.br" }]
+authors = [{ name = "Thales Laray" }]
 dependencies = [
     "fastmcp[apps]>=0.5.0",
     "pydantic-monty==0.0.7",

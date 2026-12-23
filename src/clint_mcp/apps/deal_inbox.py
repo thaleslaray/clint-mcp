@@ -27,7 +27,7 @@ from clint_mcp._shared import request
 async def clint_deal_inbox_app(
     owner_email: Annotated[
         str | None,
-        Field(description="Filtra por dono do deal via email do user (case-sensitive). Ex: 'thales@laray.com.br'. Omita pra ver todos."),
+        Field(description="Filtra por dono do deal via email do user (case-sensitive). Ex: 'ana@example.com'. Omita pra ver todos."),
     ] = None,
     origin_id: Annotated[
         str | None,
