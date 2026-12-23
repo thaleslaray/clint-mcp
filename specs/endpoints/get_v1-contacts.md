@@ -248,7 +248,7 @@ Retrieve a paginated list of contacts
       },
       "FullPhone": {
         "type": "string",
-        "example": "+5548999999999"
+        "example": "+5511900000000"
       },
       "ID": {
         "type": "string",
