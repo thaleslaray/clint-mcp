@@ -27,3 +27,11 @@ scripts/tool-schemas.json
 
 # Backups
 *.bak
+
+.env
+.env.*
+node_modules/
+
+# Resultados reais: nunca vão para o git
+scripts/output/
+scripts/test-results.json

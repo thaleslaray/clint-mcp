@@ -24,7 +24,7 @@ python -m clint_mcp.server
 
 # Smoke tests (require CLINT_API_TOKEN)
 python scripts/smoke_test.py   # 5 read-only GETs
-python scripts/smoke_write.py  # 1 template HSM to authorized number
+python scripts/smoke_write.py  # 1 message to CLINT_SMOKE_PHONE
 
 # Eval (requires precomputed candidates in scripts/candidates/)
 python scripts/judge.py

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import os
 
 from clint_mcp._shared import aclose
 from clint_mcp.tools.channel_accounts import clint_channel_accounts_list
@@ -9,14 +10,18 @@ from clint_mcp.tools.contacts import clint_contacts_list
 from clint_mcp.tools.messages import clint_messages_text_send
 
 
-AUTHORIZED_PHONE = "21982219966"
-AUTHORIZED_DDI = "55"
+# Só envia para o número que você passar: nenhum telefone fica no código.
+AUTHORIZED_PHONE = os.environ.get("CLINT_SMOKE_PHONE", "")
+AUTHORIZED_DDI = os.environ.get("CLINT_SMOKE_DDI", "55")
 MESSAGE = "🤖 [smoke test do clint-mcp] — pode ignorar, é só pra validar que send_text funciona end-to-end via MCP."
 
 
 async def main() -> None:
+    if not AUTHORIZED_PHONE:
+        raise SystemExit("Defina CLINT_SMOKE_PHONE (DDD + número, ex.: 11900000000) com um número seu ou autorizado.")
+
     print("=" * 60)
-    print("SMOKE WRITE — sends 1 message to 5521982219966")
+    print(f"SMOKE WRITE — sends 1 message to {AUTHORIZED_DDI}{AUTHORIZED_PHONE}")
     print("=" * 60)
 
     # 1. Find a channel account

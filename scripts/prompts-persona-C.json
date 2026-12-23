@@ -17,7 +17,7 @@
 
   {"prompt_id": "C_clint_chats_by_channel_account_list_v1", "persona": "C", "target_tool": "clint_chats_by_channel_account_list", "variation": 1, "prompt": "puxa todos os chats do WABA principal ordenados por last_message_at — quero medir response SLA por número last 7d"},
   {"prompt_id": "C_clint_chats_by_channel_account_list_v2", "persona": "C", "target_tool": "clint_chats_by_channel_account_list", "variation": 2, "prompt": "lista as conversas vinculadas ao channel account wba-sdr-01, preciso da volumetria de inbound pra calcular cost per chat MoM"},
-  {"prompt_id": "C_clint_chats_by_channel_account_list_v3", "persona": "C", "target_tool": "clint_chats_by_channel_account_list", "variation": 3, "prompt": "me dá o pool de chats abertos no número 5511999990001 — vou cruzar com SDR allocation pra balancear workload"},
+  {"prompt_id": "C_clint_chats_by_channel_account_list_v3", "persona": "C", "target_tool": "clint_chats_by_channel_account_list", "variation": 3, "prompt": "me dá o pool de chats abertos no número 5511900000000 — vou cruzar com SDR allocation pra balancear workload"},
 
   {"prompt_id": "C_clint_chats_by_contact_list_v1", "persona": "C", "target_tool": "clint_chats_by_contact_list", "variation": 1, "prompt": "abre todas as threads do contato 88412 — quero auditar touchpoints antes do QBR com esse account"},
   {"prompt_id": "C_clint_chats_by_contact_list_v2", "persona": "C", "target_tool": "clint_chats_by_contact_list", "variation": 2, "prompt": "lista o histórico de chats do lead contact_id=72340 pra eu mapear journey multi-channel attribution"},

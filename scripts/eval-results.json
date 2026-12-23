@@ -627,7 +627,7 @@
     "candidate_tool": "clint_contacts_update",
     "candidate_params": {
       "contact_id": "<contact_id>",
-      "email": "bruna@gmail.com"
+      "email": "bruna@example.com"
     },
     "tool_hit": true,
     "param_hit": true,
@@ -4349,7 +4349,7 @@
     "persona": "C",
     "target_tool": "clint_chats_by_channel_account_list",
     "variation": 3,
-    "prompt": "me dá o pool de chats abertos no número 5511999990001 — vou cruzar com SDR allocation pra balancear workload",
+    "prompt": "me dá o pool de chats abertos no número 5511900000000 — vou cruzar com SDR allocation pra balancear workload",
     "candidate_tool": "clint_chats_by_channel_account_list",
     "candidate_params": {
       "channel_account_id": "<channel_account_id>"
